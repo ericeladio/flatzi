@@ -1,0 +1,173 @@
+import type { BadgeDef, BadgeStats, GlobalProgress, StreakInfo } from '../types'
+
+export function buildBadgeStats(global: GlobalProgress, streak: StreakInfo): BadgeStats {
+  return {
+    tasksDone: global.done,
+    daysDone: global.daysDone,
+    weeksDone: global.weeksDone,
+    coursesDone: global.courses.filter((course) => course.complete).length,
+    coursesTotal: global.courses.length,
+    deliverablesDone: global.deliverablesDone,
+    deliverablesTotal: global.deliverablesTotal,
+    assessmentsDone: global.assessmentsDone,
+    assessmentsTotal: global.assessmentsTotal,
+    minutesDone: global.minutesDone,
+    percent: global.ratio,
+    streak,
+  }
+}
+
+export const badges: readonly BadgeDef[] = [
+  {
+    id: 'first-task',
+    title: 'Lift Off',
+    description: 'Complete your very first task.',
+    tier: 'bronze',
+    icon: 'rocket',
+    hint: 'Tick any required task in your plan.',
+    earned: (stats) => stats.tasksDone >= 1,
+  },
+  {
+    id: 'first-day',
+    title: 'Whole Lesson',
+    description: 'Complete every required task in one day.',
+    tier: 'bronze',
+    icon: 'badge',
+    hint: 'Finish all required tasks of a single lesson.',
+    earned: (stats) => stats.daysDone >= 1,
+  },
+  {
+    id: 'first-week',
+    title: 'Clean Week',
+    description: 'Complete every required task in one week.',
+    tier: 'bronze',
+    icon: 'calendar',
+    hint: 'Finish every day inside one week.',
+    earned: (stats) => stats.weeksDone >= 1,
+  },
+  {
+    id: 'first-course',
+    title: 'Course Finisher',
+    description: 'Complete your first full course.',
+    tier: 'silver',
+    icon: 'graduation',
+    hint: 'Bring any course to 100%.',
+    earned: (stats) => stats.coursesDone >= 1,
+  },
+  {
+    id: 'two-courses',
+    title: 'Double Header',
+    description: 'Complete two courses.',
+    tier: 'gold',
+    icon: 'layers',
+    hint: 'Finish two of the six courses.',
+    earned: (stats) => stats.coursesDone >= 2,
+  },
+  {
+    id: 'all-courses',
+    title: 'Full Shelf',
+    description: 'Complete every course on the shelf.',
+    tier: 'gold',
+    icon: 'trophy',
+    hint: 'Finish all six courses.',
+    earned: (stats) => stats.coursesTotal > 0 && stats.coursesDone === stats.coursesTotal,
+  },
+  {
+    id: 'plan-complete',
+    title: 'Plan Complete',
+    description: 'Every required task across every course is done.',
+    tier: 'gold',
+    icon: 'sparkles',
+    hint: 'Reach 100% on the whole plan.',
+    earned: (stats) => stats.percent >= 1 && stats.tasksDone > 0,
+  },
+  {
+    id: 'streak-3',
+    title: 'Warming Up',
+    description: 'Study three days in a row.',
+    tier: 'bronze',
+    icon: 'flame',
+    hint: 'Complete at least one task on three consecutive days.',
+    earned: (stats) => stats.streak.best >= 3,
+  },
+  {
+    id: 'streak-7',
+    title: 'Seven Straight',
+    description: 'Study seven days in a row.',
+    tier: 'silver',
+    icon: 'zap',
+    hint: 'Complete at least one task per day for a week.',
+    earned: (stats) => stats.streak.best >= 7,
+  },
+  {
+    id: 'streak-14',
+    title: 'Fortnight Flame',
+    description: 'Study fourteen days in a row.',
+    tier: 'gold',
+    icon: 'star',
+    hint: 'Keep a fourteen-day streak alive.',
+    earned: (stats) => stats.streak.best >= 14,
+  },
+  {
+    id: 'hours-5',
+    title: 'Five Hours In',
+    description: 'Log five hours of focused study.',
+    tier: 'bronze',
+    icon: 'timer',
+    hint: 'Collect 300 completed-task minutes.',
+    earned: (stats) => stats.minutesDone >= 300,
+  },
+  {
+    id: 'hours-15',
+    title: 'Fifteen Hours In',
+    description: 'Log fifteen hours of focused study.',
+    tier: 'silver',
+    icon: 'clock',
+    hint: 'Collect 900 completed-task minutes.',
+    earned: (stats) => stats.minutesDone >= 900,
+  },
+  {
+    id: 'hours-30',
+    title: 'Thirty Hours Deep',
+    description: 'Log thirty hours of focused study.',
+    tier: 'gold',
+    icon: 'brain',
+    hint: 'Collect 1,800 completed-task minutes.',
+    earned: (stats) => stats.minutesDone >= 1800,
+  },
+  {
+    id: 'halfway',
+    title: 'Halfway There',
+    description: 'Complete half of all planned tasks.',
+    tier: 'silver',
+    icon: 'target',
+    hint: 'Reach 50% across all courses.',
+    earned: (stats) => stats.percent >= 0.5 && stats.tasksDone > 0,
+  },
+  {
+    id: 'assessments-all',
+    title: 'Checked Out',
+    description: 'Tick every assessment item.',
+    tier: 'gold',
+    icon: 'shield',
+    hint: 'Complete all checklist items in Progress.',
+    earned: (stats) => stats.assessmentsTotal > 0 && stats.assessmentsDone === stats.assessmentsTotal,
+  },
+  {
+    id: 'deliverables-5',
+    title: "Maker's Log",
+    description: 'Log every finished deliverable in your plan.',
+    tier: 'silver',
+    icon: 'backpack',
+    hint: 'Complete every day that has a deliverable.',
+    earned: (stats) => stats.deliverablesTotal > 0 && stats.deliverablesDone === stats.deliverablesTotal,
+  },
+]
+
+export function isBadgeEarned(badge: BadgeDef, stats: BadgeStats): boolean {
+  return badge.earned(stats)
+}
+
+export function newlyEarnedBadges(stats: BadgeStats, earned: Readonly<Record<string, string>>): BadgeDef[] {
+  return badges.filter((badge) => !(badge.id in earned) && badge.earned(stats))
+}

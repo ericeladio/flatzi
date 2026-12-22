@@ -1,0 +1,161 @@
+/* Ocean atmosphere ────────────────────────────────────── */
+
+.app {
+  position: relative;
+  isolation: isolate;
+}
+
+.main,
+.site-footer {
+  position: relative;
+  z-index: 1;
+}
+
+.ocean-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(72% 38% at 50% -8%, rgba(125, 211, 252, 0.1), transparent 70%),
+    radial-gradient(36% 32% at 92% 2%, rgba(56, 189, 248, 0.06), transparent 72%),
+    linear-gradient(180deg, rgba(12, 36, 58, 0.3) 0%, rgba(6, 11, 18, 0) 46%, rgba(2, 8, 15, 0.38) 100%);
+}
+
+.ocean-backdrop__svg {
+  width: 100%;
+  height: 100%;
+}
+
+.ocean-bubble {
+  fill: none;
+  stroke: var(--neon);
+  stroke-width: 1.1;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation-name: ocean-bubble-rise;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes ocean-bubble-rise {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.76);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--bubble-opacity, 0.18);
+  }
+  76% {
+    opacity: var(--bubble-opacity, 0.18);
+  }
+  100% {
+    transform: translate3d(var(--bubble-drift, 14px), -1180px, 0) scale(1.16);
+    opacity: 0;
+  }
+}
+
+/* Route companion ─────────────────────────────────────── */
+
+.ocean-companion {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 44px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(180deg, rgba(56, 189, 248, 0.08), rgba(56, 189, 248, 0.02) 58%, rgba(0, 0, 0, 0.16));
+  color: var(--neon);
+}
+
+.ocean-companion__svg {
+  width: 100%;
+  height: 100%;
+  animation: ocean-scene-in 420ms var(--ease-out) both;
+}
+
+.ocean-companion__boat {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ocean-boat-bob 4.2s ease-in-out infinite;
+}
+
+.ocean-companion__waves {
+  animation: ocean-swell 5.2s ease-in-out infinite;
+}
+
+.ocean-companion__bubbles circle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ocean-companion-bubble 3.6s ease-in-out infinite;
+}
+
+.ocean-companion__bubbles circle:nth-child(2) {
+  animation-delay: -1.2s;
+}
+
+.ocean-companion__bubbles circle:nth-child(3) {
+  animation-delay: -2.4s;
+}
+
+@keyframes ocean-scene-in {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ocean-boat-bob {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-0.6deg);
+  }
+  50% {
+    transform: translateY(-1.6px) rotate(0.8deg);
+  }
+}
+
+@keyframes ocean-swell {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(2px);
+  }
+}
+
+@keyframes ocean-companion-bubble {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.35;
+  }
+  50% {
+    transform: translateY(-3px);
+    opacity: 0.7;
+  }
+}
+
+@media (max-width: 560px) {
+  .ocean-companion {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ocean-bubble {
+    animation: none !important;
+    opacity: var(--bubble-opacity, 0.18);
+    transform: translate3d(0, var(--bubble-static-y, -160px), 0) scale(1);
+  }
+}
