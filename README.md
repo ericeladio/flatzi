@@ -1,6 +1,6 @@
 # Flatzi
 
-Flatzi is a local-first study cockpit with a midnight-ocean identity for working through six hands-on engineering curricula in one focused place. It combines a Today view, complete course paths, a focused lesson workspace, progress analytics, and a resource library into a single responsive web app.
+Flatzi is a local-first study cockpit with a midnight-ocean identity for working through twelve hands-on engineering curricula in one focused place. It combines a Today view, complete course paths, a focused lesson workspace, progress analytics, and a resource library into a single responsive web app.
 
 Everything runs in the browser. There is no account, backend, or analytics, and all study progress stays in `localStorage`.
 
@@ -14,16 +14,22 @@ Everything runs in the browser. There is no account, backend, or analytics, and 
 | Hello Minikube | 1 unit | 3 h | 7 | 0 |
 | Kubernetes Basics | 6 units | 7.5 h | 6 | 0 |
 | Networking in 25 Minutes | 1 lesson | 26m | 7 | 0 |
-| **Total** | **16** | **42.2 h** | **67** | **5** |
+| Yazi File Manager | 1 lesson | 19m | 1 | 0 |
+| Rust desde cero | 7 units | 16.9 h | 26 | 0 |
+| Go with Gin Framework | 2 blocks | 122m | 10 | 0 |
+| Why Your AI Generates Crap Code | 1 lesson | 24m | 7 | 0 |
+| Another Hackathon Win! | 1 lesson | 12m | 12 | 0 |
+| Learn Go with Tests | 4 units | 30.1 h | 37 | 0 |
+| **Total** | **32** | **92.1 h** | **160** | **5** |
 
 Required time and progress exclude optional practice. Checked optional tasks still count as studied time: TypeScript AI Agents adds up to 2 h across its 5 optional tasks. The other courses have no optional filler.
 
 ## Features
 
-- **Today = home:** one "Up next" card with the next lesson's remaining required tasks and time, followed by a compact "Your path" list of all six courses with progress and a direct link into each. `#/courses` serves Today and existing `#/plan` / `#/dashboard` aliases remain valid.
-- **Course = complete path:** a compact course hero with progress ring, then a week accordion where the current week starts open. Opening a week reveals its lessons with one lesson open at a time. A lesson leads with required tasks, folds optional practice and "Your work" (notes, deliverable, scratchpad), and shows an inline completion CTA to the next lesson when done. Unit-based courses such as HF Agents, Hello Minikube and Kubernetes Basics use one accordion per official unit with a single checkbox per topic, without a nested day layer.
+- **Today = home:** one "Up next" card with the next lesson's remaining required tasks and time, followed by a compact "Your path" list of all twelve courses with progress and a direct link into each. `#/courses` serves Today and existing `#/plan` / `#/dashboard` aliases remain valid.
+- **Course = complete path:** a compact course hero with progress ring, then a week accordion where the current week starts open. Opening a week reveals its lessons with one lesson open at a time. A lesson leads with required tasks, folds optional practice and "Your work" (notes, deliverable, scratchpad), and shows an inline completion CTA to the next lesson when done. Unit-based courses such as HF Agents, Hello Minikube, Kubernetes Basics, Rust desde cero and Learn Go with Tests use one accordion per official unit with a single checkbox per topic, without a nested day layer.
 - **Progress = review:** global overview separating studied time from required plan estimates, course-by-course rings and week bars, a visible Study rhythm heatmap, and closed-by-default folds for Deliverables, Badges, Assessments and Data and backup.
-- **Resources = library:** grouped official references, the two source videos for the agent-engineering courses and the networking crash course video, with per-set notes. Assessments live only in Progress.
+- **Resources = library:** grouped official references, the source videos for the agent-engineering, networking, Yazi, Gin, AI-config and hackathon courses, and the Rust and Learn Go with Tests books, with per-set notes. Assessments live only in Progress.
 - **Ocean identity:** sea-blue palette, original whale brand mark, low-opacity background SVG bubbles rising toward a faint surface glow, and a route-aware top-bar boat scene that hides on narrow phones.
 - **Local persistence:** automatic saves, cross-tab sync, corrupt-data backup, JSON export, previewed import, and a confirmed two-step reset.
 - **Accessible interface:** keyboard-focused dialogs, skip navigation, visible focus states, reduced-motion support, responsive layouts, and touch-friendly 44 px controls.

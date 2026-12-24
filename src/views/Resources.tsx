@@ -11,7 +11,7 @@ export function Resources() {
     <div className="view resources">
       <header className="page-head">
         <h1>Resources</h1>
-        <p>Official documentation, source videos and foundations for the six tracks.</p>
+        <p>Official documentation, source videos and foundations for the twelve tracks.</p>
       </header>
 
       <div className="resource-list">

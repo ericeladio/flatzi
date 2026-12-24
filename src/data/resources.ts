@@ -106,6 +106,94 @@ export const resourceGroups: readonly ResourceGroup[] = [
     ],
   },
   {
+    id: 'yazi',
+    title: 'Yazi file manager · source video & links',
+    description:
+      'The LinuxChad Yazi tour plus the installation, image-preview, flavor and plugin links from the video description.',
+    accent: 'yellow',
+    links: [
+      link(
+        'Tienes que probar este explorador de archivos · LinuxChad',
+        'https://www.youtube.com/watch?v=HnFTC2VcO9M',
+        'video',
+      ),
+      link('Yazi installation', 'https://yazi-rs.github.io/docs/installation', 'docs'),
+      link('Überzug++', 'https://github.com/jstkdng/ueberzugpp', 'tool'),
+      link('Yazi flavors', 'https://github.com/yazi-rs/flavors', 'code'),
+      link('Yazi plugins', 'https://github.com/yazi-rs/plugins', 'code'),
+      link('Awesome Yazi plugins', 'https://github.com/AnirudhG07/awesome-yazi', 'code'),
+    ],
+  },
+  {
+    id: 'rust',
+    title: 'Aprende Rust desde cero · source course & links',
+    description:
+      'The midudev Rust course, its playground, glossary and the issues repository used for lesson exercises.',
+    accent: 'yellow',
+    links: [
+      link('Aprende Rust desde cero', 'https://aprenderust.dev/', 'tutorial'),
+      link('Rust playground', 'https://aprenderust.dev/playground', 'code'),
+      link('Glosario de Rust', 'https://aprenderust.dev/glosario', 'docs'),
+      link('aprenderust-issues · GitHub', 'https://github.com/midudev/aprenderust-issues', 'code'),
+    ],
+  },
+  {
+    id: 'go-gin',
+    title: 'Go with Gin Framework · source video & links',
+    description:
+      'The DevOpsea Gin course video, its companion repository, the Gin documentation and the Go install guide.',
+    accent: 'cyan',
+    links: [
+      link(
+        'Curso de GO con GIN Framework · DevOpsea',
+        'https://www.youtube.com/watch?v=Wpma2kD-oBM',
+        'video',
+      ),
+      link('FrameworksWebEnGo · GitHub', 'https://github.com/jersonmartinez/FrameworksWebEnGo', 'code'),
+      link('Gin Web Framework documentation', 'https://gin-gonic.com/docs/', 'docs'),
+      link('Download and install Go', 'https://go.dev/doc/install', 'docs'),
+    ],
+  },
+  {
+    id: 'ai-code-config',
+    title: 'Configuring AI coding agents · source video & links',
+    description:
+      'The Web Dev Simplified video on AGENTS.md, CLAUDE.md and skills, plus the skills directory mentioned in the video.',
+    accent: 'ocean',
+    links: [
+      link(
+        'Why Your AI Generates Crap Code · Web Dev Simplified',
+        'https://www.youtube.com/watch?v=jojMVmRZABw',
+        'video',
+      ),
+      link('skills.sh', 'https://skills.sh/', 'tool'),
+    ],
+  },
+  {
+    id: 'hackathon',
+    title: 'Hackathon build vlog · source video',
+    description: 'Jake Kang’s four-hour hackathon build, from the hospital-bill idea to first place.',
+    accent: 'pink',
+    links: [
+      link(
+        'Another Hackathon Win! · Jake Kang',
+        'https://www.youtube.com/watch?v=_PwNaZGRJy8',
+        'video',
+      ),
+    ],
+  },
+  {
+    id: 'learn-go-with-tests',
+    title: 'Learn Go with Tests · source book & links',
+    description: 'The quii book, its GitHub repository and the Go installation guide used in chapter one.',
+    accent: 'yellow',
+    links: [
+      link('Learn Go with Tests', 'https://quii.gitbook.io/learn-go-with-tests', 'tutorial'),
+      link('learn-go-with-tests · GitHub', 'https://github.com/quii/learn-go-with-tests', 'code'),
+      link('Download and install Go', 'https://go.dev/doc/install', 'docs'),
+    ],
+  },
+  {
     id: 'foundations',
     title: 'Python, Git & Docker',
     description:

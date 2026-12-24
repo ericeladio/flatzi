@@ -60,7 +60,7 @@ export const badges: readonly BadgeDef[] = [
     description: 'Complete two courses.',
     tier: 'gold',
     icon: 'layers',
-    hint: 'Finish two of the six courses.',
+    hint: 'Finish two of the twelve courses.',
     earned: (stats) => stats.coursesDone >= 2,
   },
   {
@@ -69,7 +69,7 @@ export const badges: readonly BadgeDef[] = [
     description: 'Complete every course on the shelf.',
     tier: 'gold',
     icon: 'trophy',
-    hint: 'Finish all six courses.',
+    hint: 'Finish all twelve courses.',
     earned: (stats) => stats.coursesTotal > 0 && stats.coursesDone === stats.coursesTotal,
   },
   {

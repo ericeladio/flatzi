@@ -43,10 +43,10 @@ describe('progress derived from completed tasks', () => {
   it('derives required progress and studied minutes from checked tasks', () => {
     const empty = globalProgress(courses, createInitialState())
     expect(empty.done).toBe(0)
-    expect(empty.minutesPlanned).toBe(2530)
+    expect(empty.minutesPlanned).toBe(5527)
     expect(empty.minutesDone).toBe(0)
-    expect(empty.lessons).toBe(16)
-    expect(empty.weeks).toBe(15)
+    expect(empty.lessons).toBe(32)
+    expect(empty.weeks).toBe(30)
     expect(empty.deliverablesTotal).toBe(1)
     expect(empty.deliverablesDone).toBe(0)
 
@@ -168,11 +168,11 @@ describe('progress derived from completed tasks', () => {
 
     const overall = globalProgress(courses, state)
     expect(overall.complete).toBe(true)
-    expect(overall.lessonsDone).toBe(16)
-    expect(overall.weeksDone).toBe(15)
+    expect(overall.lessonsDone).toBe(32)
+    expect(overall.weeksDone).toBe(30)
     expect(overall.deliverablesDone).toBe(1)
-    expect(overall.minutesDone).toBe(2530)
-    expect(overall.total).toBe(67)
+    expect(overall.minutesDone).toBe(5527)
+    expect(overall.total).toBe(160)
     for (const item of overall.courses) {
       expect(item.complete).toBe(true)
       expect(item.nextDay).toBeNull()
