@@ -1,4 +1,5 @@
 import { ArrowRight, CheckCircle2, Clock, ListChecks } from 'lucide-react'
+import { Trackers } from '../components/Trackers'
 import { ButtonLink, ProgressBar, SectionHeading } from '../components/ui'
 import { accentClass, cx } from '../lib/cx'
 import { formatDuration, formatMinutes, formatPercent, pluralize } from '../lib/format'
@@ -39,6 +40,8 @@ export function Catalog() {
             </ButtonLink>
           </div>
         </section>
+
+        <Trackers />
 
         <section className="section" aria-labelledby="path-title">
           <SectionHeading id="path-title" title="Your path" />
@@ -133,6 +136,8 @@ export function Catalog() {
           </div>
         </article>
       </section>
+
+      <Trackers />
 
       <section className="section" aria-labelledby="path-title">
         <SectionHeading id="path-title" title="Your path" />

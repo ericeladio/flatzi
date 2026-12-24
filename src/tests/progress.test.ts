@@ -185,6 +185,20 @@ describe('progress derived from completed tasks', () => {
     expect(newlyEarnedBadges(stats, {}).map((badge) => badge.id)).toContain('deliverables-5')
   })
 
+  it('clamps, updates and resets simple trackers independently', () => {
+    let state = createInitialState()
+    state = apply(state, { type: 'setTrackerDay', trackerId: 'anki', day: 3, max: 60 })
+    expect(state.trackerDays).toEqual({ anki: 3 })
+    state = apply(state, { type: 'setTrackerDay', trackerId: 'anki', day: 99, max: 60 })
+    expect(state.trackerDays).toEqual({ anki: 60 })
+    state = apply(state, { type: 'setTrackerDay', trackerId: 'anki', day: -4, max: 60 })
+    expect(state.trackerDays).toEqual({ anki: 0 })
+    state = apply(state, { type: 'setTrackerDay', trackerId: 'anki', day: 5, max: 60 })
+    state = apply(state, { type: 'resetTracker', trackerId: 'anki' })
+    expect(state.trackerDays).toEqual({})
+    expect(globalProgress(courses, state).done).toBe(0)
+  })
+
   it('selects the next lesson and resolves the active course', () => {
     const empty = createInitialState()
     expect(resolveActiveCourse(courses, empty).id).toBe('hf-agents')

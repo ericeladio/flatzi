@@ -536,9 +536,10 @@ describe('curriculum data', () => {
       'ai-code-config',
       'hackathon',
       'learn-go-with-tests',
+      'pokemon-anki',
       'foundations',
     ])
-    expect(new Set(resourceGroups.flatMap((group) => group.links.map((link) => link.url))).size).toBe(67)
+    expect(new Set(resourceGroups.flatMap((group) => group.links.map((link) => link.url))).size).toBe(69)
   })
 
   it('exposes a next lesson and deliverable rows for every course', () => {

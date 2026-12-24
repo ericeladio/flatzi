@@ -10,6 +10,8 @@ export type Action =
   | { type: 'toggleAssessment'; itemId: string }
   | { type: 'setDeliverable'; dayId: string; field: 'note' | 'url'; value: string; date: ISODate }
   | { type: 'unlockBadges'; badgeIds: readonly string[]; date: ISODate }
+  | { type: 'setTrackerDay'; trackerId: string; day: number; max: number }
+  | { type: 'resetTracker'; trackerId: string }
   | { type: 'import'; state: ProgressState }
   | { type: 'reset'; state: ProgressState }
 
@@ -69,6 +71,19 @@ export function progressReducer(state: ProgressState, action: Action): ProgressS
       const badges = { ...state.badges }
       for (const id of missing) badges[id] = action.date
       return { ...state, badges }
+    }
+
+    case 'setTrackerDay': {
+      const day = Number.isFinite(action.day)
+        ? Math.min(action.max, Math.max(0, Math.trunc(action.day)))
+        : 0
+      return { ...state, trackerDays: { ...state.trackerDays, [action.trackerId]: day } }
+    }
+
+    case 'resetTracker': {
+      const trackerDays = { ...state.trackerDays }
+      delete trackerDays[action.trackerId]
+      return { ...state, trackerDays }
     }
   }
 }

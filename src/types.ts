@@ -89,6 +89,14 @@ export interface Course {
   assessment?: Assessment
 }
 
+export interface Tracker {
+  id: string
+  title: string
+  description: string
+  totalDays: number
+  accent: Accent
+}
+
 export interface DeliverableEntry {
   note: string
   url: string
@@ -106,6 +114,7 @@ export interface ProgressState {
   assessmentChecks: Record<string, boolean>
   deliverables: Record<string, DeliverableEntry>
   badges: Record<string, ISODate>
+  trackerDays: Record<string, number>
 }
 
 export interface ScopeProgress {

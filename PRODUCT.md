@@ -24,7 +24,8 @@ A solo learner working through agent-building, Rust and Go, networking, Kubernet
 - **"Show me the whole course."** Course opens with a compact overview and one week (or unit) open at a time, starting with the current section. Expanding a day reveals required tasks, folded optional practice, folded notes/deliverable/scratchpad and an inline completion CTA; expanding another day closes the previous one. Unit-based courses show their units directly with one checkbox per topic.
 - **"How am I doing?"** Progress shows the global overview, per-course rings and week bars, the Study rhythm heatmap, and closed-by-default folds for Deliverables, Badges, Assessments and local backup tools.
 - **"What have I made?"** Progress's Deliverables fold lists every read-only index row with status, saved note/URL and an "Open lesson" link back to the Course.
-- **"Where are my links?"** Resources gathers the official docs and tutorials used in the courses, grouped, with device-only notes. It does not carry assessments.
+- **"Where are my links?"** Resources gathers the official docs and tutorials used in the courses, the Pokémon corpus used for Anki decks, grouped, with device-only notes. It does not carry assessments.
+- **"Track a daily habit."** Today also shows lightweight trackers outside course totals, such as the 60-day Anki Italiano · Pokémon Nero e Bianco It counter, with mark-day, undo and confirmed reset.
 - **"Back up or start over."** Progress -> Data and backup fold: export JSON, import validated JSON, reset with double confirmation.
 
 ## Curriculum
@@ -69,7 +70,8 @@ A solo learner working through agent-building, Rust and Go, networking, Kubernet
 - **Badges:** derived from stats; the unlock date is stored once earned. Task-progress badges and plan completion use required tasks; hour badges use all studied minutes, optional included.
 - **Deliverables:** days with a deliverable plus a personal note/URL log; complete when the day's required tasks are complete. Notes and URLs are edited in the Course lesson and shown read-only in Progress. TypeScript AI Agents is currently the only course with a deliverable.
 - **Assessments:** per-course checklists ticked independently and available only in the Progress fold; HF AI Agents and TypeScript AI Agents have checklists (9 items total), while Pi, Hello Minikube, Kubernetes Basics, Networking in 25 Minutes, Yazi File Manager, Rust desde cero, Go with Gin Framework, Why Your AI Generates Crap Code, Another Hackathon Win! and Learn Go with Tests have none.
-- **Unknown ids:** task, day, note and snippet entries from imported data are preserved even when no course defines them.
+- **Trackers:** simple day counters live in `trackerDays` as a tracker id to integer day, start at day 0, clamp to the configured total and stay outside course progress, minutes, badges and assessments. Reset clears only that tracker.
+- **Unknown ids:** task, day, note, snippet and tracker entries from imported data are preserved even when no course defines them.
 
 ## Celebrations & badges
 

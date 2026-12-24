@@ -43,6 +43,7 @@ describe('state normalization', () => {
       assessmentChecks: {},
       deliverables: {},
       badges: {},
+      trackerDays: {},
     })
   })
 
@@ -67,6 +68,7 @@ describe('state normalization', () => {
         partial: { note: 12, url: null, updatedAt: 'bad' },
       },
       badges: { 'first-task': '2026-03-02', bogus: 'soon' },
+      trackerDays: { 'anki-italiano-pokemon': 12, zero: 0, negative: -1, fraction: 1.5, text: '4' },
       extra: 'ignored',
     })
 
@@ -85,6 +87,7 @@ describe('state normalization', () => {
       partial: { note: '', url: '', updatedAt: null },
     })
     expect(result.state.badges).toEqual({ 'first-task': '2026-03-02' })
+    expect(result.state.trackerDays).toEqual({ 'anki-italiano-pokemon': 12, zero: 0 })
     expect('extra' in result.state).toBe(false)
   })
 
@@ -99,6 +102,10 @@ describe('state normalization', () => {
     expect(normalizeState({ deliverables: 'nope' })).toEqual({
       ok: false,
       error: '"deliverables" must be an object.',
+    })
+    expect(normalizeState({ trackerDays: 'nope' })).toEqual({
+      ok: false,
+      error: '"trackerDays" must be an object.',
     })
   })
 })

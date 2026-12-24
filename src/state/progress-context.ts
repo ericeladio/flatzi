@@ -15,6 +15,8 @@ export interface ProgressContextValue {
   setResourceNote: (groupId: string, value: string) => void
   setDeliverable: (dayId: string, field: 'note' | 'url', value: string) => void
   toggleAssessment: (itemId: string) => void
+  setTrackerDay: (trackerId: string, day: number) => void
+  resetTracker: (trackerId: string) => void
   celebration: Celebration | null
   dismissCelebration: () => void
   toast: Toast | null

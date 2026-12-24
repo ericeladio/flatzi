@@ -194,6 +194,21 @@ export const resourceGroups: readonly ResourceGroup[] = [
     ],
   },
   {
+    id: 'pokemon-anki',
+    title: 'Anki Italiano · Pokémon sources',
+    description:
+      'The Black/White Spanish script and corpus repository for the local Anki deck and any future Pokémon language decks.',
+    accent: 'pink',
+    links: [
+      link(
+        'Pokémon Black/White · Spanish script',
+        'https://github.com/abcboy101/poke-corpus/blob/main/corpus/BlackWhite/es_script.txt',
+        'code',
+      ),
+      link('poke-corpus · GitHub', 'https://github.com/abcboy101/poke-corpus', 'code'),
+    ],
+  },
+  {
     id: 'foundations',
     title: 'Python, Git & Docker',
     description:

@@ -9,6 +9,7 @@ import {
 } from 'react'
 import { buildBadgeStats, newlyEarnedBadges } from '../data/badges'
 import { courses as defaultCourses } from '../data/courses'
+import { trackers as defaultTrackers } from '../data/trackers'
 import { todayISO } from '../lib/dates'
 import { formatDuration } from '../lib/format'
 import { globalProgress, locateTask, nextLesson, streakInfo } from '../lib/progress'
@@ -230,6 +231,16 @@ export function ProgressProvider({ courses = defaultCourses, children }: Progres
     [],
   )
 
+  const setTrackerDay = useCallback((trackerId: string, day: number) => {
+    const tracker = defaultTrackers.find((item) => item.id === trackerId)
+    if (!tracker) return
+    dispatch({ type: 'setTrackerDay', trackerId, day, max: tracker.totalDays })
+  }, [])
+
+  const resetTracker = useCallback((trackerId: string) => {
+    dispatch({ type: 'resetTracker', trackerId })
+  }, [])
+
   const exportText = useCallback(() => serializeExport(state), [state])
 
   const importProgress = useCallback((text: string): ImportResult => {
@@ -262,6 +273,8 @@ export function ProgressProvider({ courses = defaultCourses, children }: Progres
       setResourceNote,
       setDeliverable,
       toggleAssessment,
+      setTrackerDay,
+      resetTracker,
       celebration,
       dismissCelebration,
       toast,
@@ -283,6 +296,8 @@ export function ProgressProvider({ courses = defaultCourses, children }: Progres
       setResourceNote,
       setDeliverable,
       toggleAssessment,
+      setTrackerDay,
+      resetTracker,
       celebration,
       dismissCelebration,
       toast,

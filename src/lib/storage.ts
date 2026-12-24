@@ -17,6 +17,7 @@ export function createInitialState(): ProgressState {
     assessmentChecks: {},
     deliverables: {},
     badges: {},
+    trackerDays: {},
   }
 }
 
@@ -59,6 +60,19 @@ function normalizeBooleanRecord(
   const out: Record<string, boolean> = {}
   for (const [key, entry] of Object.entries(value)) {
     if (typeof entry === 'boolean') out[key] = entry
+  }
+  return { ok: true, value: out }
+}
+
+function normalizeNumberRecord(
+  value: unknown,
+  field: string,
+): { ok: true; value: Record<string, number> } | { ok: false; error: string } {
+  if (value === undefined) return { ok: true, value: {} }
+  if (!isRecord(value)) return { ok: false, error: `"${field}" must be an object.` }
+  const out: Record<string, number> = {}
+  for (const [key, entry] of Object.entries(value)) {
+    if (typeof entry === 'number' && Number.isInteger(entry) && entry >= 0) out[key] = entry
   }
   return { ok: true, value: out }
 }
@@ -110,6 +124,8 @@ export function normalizeState(raw: unknown): NormalizeResult {
   if (!deliverables.ok) return deliverables
   const badges = normalizeDateRecord(raw.badges, 'badges')
   if (!badges.ok) return badges
+  const trackerDays = normalizeNumberRecord(raw.trackerDays, 'trackerDays')
+  if (!trackerDays.ok) return trackerDays
 
   return {
     ok: true,
@@ -125,6 +141,7 @@ export function normalizeState(raw: unknown): NormalizeResult {
       assessmentChecks: assessmentChecks.value,
       deliverables: deliverables.value,
       badges: badges.value,
+      trackerDays: trackerDays.value,
     },
   }
 }
